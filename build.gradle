@@ -1,0 +1,53 @@
+buildscript {
+    repositories {
+        mavenLocal()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "net.serenity-bdd:serenity-gradle-plugin:${serenityVersion}"
+    }
+}
+
+apply plugin: 'java'
+apply plugin: 'net.serenity-bdd.serenity-gradle-plugin'
+
+group 'co.com.Automatizacion'
+version '1.0-SNAPSHOT'
+
+sourceCompatibility = 1.8
+targetCompatibility = 1.8
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+    // Disponibles en src/main/java (abilities, task, questions, userinterfaces, models, utils)
+    implementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay-webdriver:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay-rest:${serenityVersion}"
+
+    // Datos externos (Excel)
+    implementation "org.apache.poi:poi-ooxml:5.2.3"
+
+    // Logging
+    implementation "org.slf4j:slf4j-simple:1.7.36"
+
+    // Solo disponibles en src/test/java (runners, stepsdefinitions)
+    testImplementation "net.serenity-bdd:serenity-cucumber:1.9.51"
+    testImplementation "io.cucumber:cucumber-java:${cucumberVersion}"
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.hamcrest:hamcrest:2.2"
+}
+
+test {
+    testLogging.showStandardStreams = true
+    systemProperties System.properties
+}
+
+serenity {
+    reports = ['single-page-html']
+    testRoot = 'co.com.Automatizacion'
+}
